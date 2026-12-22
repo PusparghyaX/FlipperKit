@@ -11,6 +11,15 @@ patch releases will not.
 
 ### Fixed
 
+- **A pipe in a parsed field added a column to the Markdown report.**
+  `render_html` escaped every field, but `render_markdown` interpolated
+  them straight into a pipe table, so a `|` in a UID, subtype or filename
+  shifted that row's cells and a backtick in the identifier closed its
+  code span mid-value. All five fields now go through one escaping
+  helper, the identifier drops its code span, and the renderers gain
+  their first tests
+  ([#28](https://github.com/juandresrodca/FlipperKit/issues/28)).
+
 - **`storage list` file sizes were read as part of the filename.** The
   firmware prints each size with a `b` suffix (`[F] demo.nfc 1024b`), but
   `list_dir()` only accepted a bare integer, so every name came back with
